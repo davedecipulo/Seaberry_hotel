@@ -3,9 +3,44 @@
  	easing: 'slide'
  });
 
+(function() {
+	try {
+		if (localStorage.getItem('seaberry-theme') === 'dark') {
+			document.documentElement.classList.add('dark-mode');
+		}
+	} catch (error) {
+		// Theme preference is optional when storage is unavailable.
+	}
+})();
+
 (function($) {
 
 	"use strict";
+
+	var themeToggle = function() {
+		var $toggle = $('.theme-toggle');
+		var applyTheme = function(isDark) {
+			$('html').toggleClass('dark-mode', isDark);
+			$toggle.attr('aria-pressed', isDark);
+			$toggle.find('span')
+				.toggleClass('ion-ios-moon', !isDark)
+				.toggleClass('ion-ios-sunny', isDark);
+		};
+		var isDark = $('html').hasClass('dark-mode');
+
+		applyTheme(isDark);
+
+		$toggle.on('click', function() {
+			isDark = !$('html').hasClass('dark-mode');
+			applyTheme(isDark);
+			try {
+				localStorage.setItem('seaberry-theme', isDark ? 'dark' : 'light');
+			} catch (error) {
+				// Keep the visual toggle working even if storage is blocked.
+			}
+		});
+	};
+	themeToggle();
 
 	var isMobile = {
 		Android: function() {
@@ -59,8 +94,7 @@
 	};
 	loader();
 
-	// Scrollax
-   $.Scrollax();
+	$('.current-year').text(new Date().getFullYear());
 
 	var carousel = function() {
 		$('.home-slider').owlCarousel({

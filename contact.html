@@ -43,6 +43,7 @@
 	          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
 	          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
 	          <li class="nav-item active"><a href="contact.html" class="nav-link">Contact</a></li>
+	          <li class="nav-item"><button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"><span class="ion-ios-moon"></span></button></li>
 	        </ul>
 	      </div>
 	    </div>
@@ -113,7 +114,12 @@
           </div>
 
           <div class="col-md-6 d-flex">
-          	<div id="map" class="bg-white"></div>
+          	<div class="location-panel bg-white">
+              <span class="icon icon-map-marker"></span>
+              <h3>Sea Berry Hotel</h3>
+              <p>Roxas City, Puntagon</p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Roxas%20City%20Puntagon" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded">Open in Maps</a>
+            </div>
           </div>
         </div>
       </div>
@@ -174,7 +180,7 @@
           <div class="col-md-12 text-center">
 
             <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-  Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | <i class="icon-heart color-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">daveDEcipulo</a>
+  Copyright &copy;<span class="current-year"></span> All rights reserved | <i class="icon-heart color-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">daveDEcipulo</a>
   <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
           </div>
         </div>
@@ -199,9 +205,6 @@
   <script src="js/aos.js"></script>
   <script src="js/jquery.animateNumber.min.js"></script>
   <script src="js/bootstrap-datepicker.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
-  <script src="js/google-map.js"></script>
   <script src="js/main.js"></script>
     
   </body>
